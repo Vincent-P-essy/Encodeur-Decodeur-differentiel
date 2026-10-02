@@ -1,0 +1,42 @@
+{
+  "jobs": [
+    {
+      "root": ".",
+      "label": "Encodeur-Decodeur-differentiel",
+      "caption": "The codec built and executed on a reproducible synthetic 64 x 64 grayscale image. Both encoding and decoding statuses are recorded; a failed decoder is not presented as a successful round trip.",
+      "setup": [],
+      "commands": [
+        [
+          "make"
+        ],
+        [
+          "python",
+          "-c",
+          "from pathlib import Path; Path('docs/examples').mkdir(parents=True,exist_ok=True); Path('docs/examples/gradient.pgm').write_bytes(b'P5\\n64 64\\n255\\n'+bytes((x*4+y)%256 for y in range(64) for x in range(64)))"
+        ],
+        {
+          "args": [
+            "./app/difcodec",
+            "-v",
+            "docs/examples/gradient.pgm",
+            "docs/examples/gradient.dif"
+          ],
+          "env": {
+            "LD_LIBRARY_PATH": "libdif"
+          }
+        },
+        {
+          "args": [
+            "./app/difcodec",
+            "-v",
+            "docs/examples/gradient.dif",
+            "docs/examples/decoded.pgm"
+          ],
+          "env": {
+            "LD_LIBRARY_PATH": "libdif"
+          }
+        }
+      ]
+    }
+  ]
+}
